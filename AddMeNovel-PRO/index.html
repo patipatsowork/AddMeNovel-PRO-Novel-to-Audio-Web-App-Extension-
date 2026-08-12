@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AddMeNovel PRO - แปลนิยาย & แปลงเป็นไฟล์เสียงฟังยาวต่อเนื่อง</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css?v=20260811_2212">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Top Header Navigation -->
+        <header class="app-header">
+            <div class="logo-group">
+                <div class="logo-icon"><i class="fa-solid fa-headphones-simple"></i></div>
+                <div class="logo-text">
+                    <h1>AddMeNovel <span class="badge-pro">PRO</span></h1>
+                    <p class="subtitle">ระบบแปลนิยายชุดใหญ่ & แปลงเป็นไฟล์เสียงฟังยาว</p>
+                </div>
+            </div>
+
+            <div class="header-actions">
+                <button id="btnGlossaryModal" class="btn btn-secondary">
+                    <i class="fa-solid fa-book-bookmark"></i> พจนานุกรมชื่อตัวละคร (<span id="glossaryCount">0</span>)
+                </button>
+                <button id="btnSettingsModal" class="btn btn-icon" title="ตั้งค่าระบบ">
+                    <i class="fa-solid fa-gear"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Workspace Layout -->
+        <main class="main-content">
+            <!-- Left Side: Input & Settings Panel -->
+            <section class="panel input-panel">
+                <div class="panel-header">
+                    <h2><i class="fa-solid fa-file-import"></i> 1. วางข้อความนิยาย</h2>
+                    <span class="step-indicator">ขั้นตอนที่ 1 จาก 2</span>
+                </div>
+
+                <div class="input-controls">
+                    <div class="drag-drop-zone margin-top-xs" id="dropZone">
+                        <i class="fa-solid fa-cloud-arrow-up cloud-icon"></i>
+                        <p class="drag-title">ลากไฟล์นิยาย (.txt) มาวางที่นี่</p>
+                        <p class="drag-sub">หรือใช้ปุ่ม [ก็อปปี้นิยาย] จากส่วนขยาย แล้วกดปุ่มวางด้านล่าง</p>
+                        <input type="file" id="fileInput" accept=".txt,.epub" hidden>
+                        <button type="button" class="btn btn-outline" onclick="document.getElementById('fileInput').click()">
+                            <i class="fa-solid fa-folder-open"></i> เลือกไฟล์นิยาย
+                        </button>
+                    </div>
+
+                    <div class="form-group margin-top-md">
+                        <div class="label-row">
+                            <label for="rawTextInput"><i class="fa-solid fa-align-left"></i> ข้อความนิยาย (วางเนื้อหาต่อเนื่องได้เลย)</label>
+                            <div class="label-actions">
+                                <button type="button" id="btnPasteClipboard" class="btn btn-primary" style="padding: 4px 12px; font-size: 13px;">
+                                    <i class="fa-solid fa-paste"></i> 📋 วางข้อความที่ก็อปมา (1 คลิก)
+                                </button>
+                                <span class="char-counter" id="charCounter">0 ตัวอักษร</span>
+                            </div>
+                        </div>
+                        <textarea id="rawTextInput" placeholder="กดปุ่ม 'วางข้อความที่ก็อปมา' ด้านบน เพื่อวางเนื้อหานิยายแบบต่อกันหลายๆ ตอนได้ทันที..."></textarea>
+                    </div>
+
+                    <div class="panel-header margin-top-lg">
+                        <h2><i class="fa-solid fa-sliders"></i> 2. ตั้งค่าการแปลภาษาและเสียงพากย์</h2>
+                        <span class="step-indicator">ขั้นตอนที่ 2 จาก 2</span>
+                    </div>
+
+                    <div class="config-grid">
+                        <div class="form-group">
+                            <label for="sourceLang"><i class="fa-solid fa-language"></i> ภาษาต้นทาง</label>
+                            <select id="sourceLang">
+                                <option value="auto">ตรวจจับอัตโนมัติ (Auto)</option>
+                                <option value="th">ภาษาไทย (Thai)</option>
+                                <option value="en">ภาษาอังกฤษ (English)</option>
+                                <option value="zh">ภาษาจีน (Chinese)</option>
+                                <option value="ja">ภาษาญี่ปุ่น (Japanese)</option>
+                                <option value="ko">ภาษาเกาหลี (Korean)</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="targetLang"><i class="fa-solid fa-globe"></i> แปลเป็นภาษา / เสียงพากย์</label>
+                            <select id="targetLang">
+                                <option value="th" selected>ภาษาไทย (Thai)</option>
+                                <option value="en">ภาษาอังกฤษ (English)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="config-grid margin-top-sm">
+                        <div class="form-group">
+                            <label for="ttsVoice"><i class="fa-solid fa-microphone"></i> เสียงพากย์ (Voice)</label>
+                            <select id="ttsVoice">
+                                <option value="default">กำลังโหลดเสียงพากย์ที่มีในเครื่อง...</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="ttsSpeed">
+                                <i class="fa-solid fa-gauge-high"></i> ความเร็วเสียงอ่าน: 
+                                <strong id="speedVal" class="text-accent">2.0x</strong>
+                            </label>
+                            <div class="speed-slider-container">
+                                <input type="range" id="ttsSpeed" min="0.75" max="3.0" step="0.25" value="2.0">
+                                <div class="speed-presets">
+                                    <span class="chip" onclick="setSpeed(1.0)">1.0x</span>
+                                    <span class="chip" onclick="setSpeed(1.5)">1.5x</span>
+                                    <span class="chip active" onclick="setSpeed(2.0)">2.0x</span>
+                                    <span class="chip" onclick="setSpeed(2.5)">2.5x</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="action-bar margin-top-md">
+                        <button id="btnProcessBatch" class="btn btn-primary btn-xl width-100">
+                            <i class="fa-solid fa-bolt"></i> เริ่มแปลงเป็นไฟล์เสียงพากย์ไทย (MP3)
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Right Side: Processing Queue & Single Output Download -->
+            <section class="panel queue-panel">
+                <div class="panel-header">
+                    <h2><i class="fa-solid fa-file-audio"></i> สถานะและไฟล์เสียงสำหรับดาวน์โหลด</h2>
+                    <div class="header-stats">
+                        <span id="statStatusBadge" class="badge">พร้อมทำงาน</span>
+                    </div>
+                </div>
+
+                <!-- Main Status & Output Card -->
+                <div class="main-output-card" id="mainOutputCard">
+                    <!-- Progress Section -->
+                    <div class="batch-progress-card hidden" id="batchProgressCard">
+                        <div class="progress-info">
+                            <div class="progress-title">
+                                <i class="fa-solid fa-spinner fa-spin"></i> 
+                                <span id="progressStatusText">กำลังประมวลผลแปลและสร้างไฟล์เสียงฟังยาว...</span>
+                            </div>
+                            <span id="progressPercentText" class="progress-percent">0%</span>
+                        </div>
+                        <div class="progress-bar-bg">
+                            <div class="progress-bar-fill" id="progressBarFill" style="width: 0%;"></div>
+                        </div>
+                    </div>
+
+                    <!-- Output Download Box -->
+                    <div class="output-result-box empty-state" id="outputResultBox">
+                        <div class="empty-icon"><i class="fa-solid fa-headphones-simple"></i></div>
+                        <h3>พร้อมสร้างไฟล์เสียงฟังยาวต่อเนื่อง</h3>
+                        <p>ก็อปปี้เนื้อหานิยายมาวางด้านซ้าย แล้วกดปุ่ม <strong>"เริ่มแปลงเป็นไฟล์เสียงพากย์ไทย"</strong> ระบบจะสร้างไฟล์เสียง MP3 ให้คุณดาวน์โหลดไปฟังยาวๆ ได้ทันที</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Glossary Modal -->
+        <div class="modal-overlay hidden" id="glossaryModal">
+            <div class="modal-card">
+                <div class="modal-header">
+                    <h3><i class="fa-solid fa-book-bookmark"></i> พจนานุกรมชื่อตัวละคร / คำศัพท์เฉพาะ (Glossary)</h3>
+                    <button class="btn-close" onclick="closeModal('glossaryModal')">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <p class="help-text">ใส่คำศัพท์หรือชื่อตัวละครที่ต้องการให้แปลคงไว้เป็นคำไทยเฉพาะ เช่น ชื่อตัวละครภาษาจีน ไม่ให้ระบบแปลเพี้ยน</p>
+                    
+                    <div class="glossary-add-row margin-top-sm">
+                        <input type="text" id="glossaryKey" placeholder="คำเดิม (เช่น Xiao Yan)">
+                        <i class="fa-solid fa-arrow-right arrow-icon"></i>
+                        <input type="text" id="glossaryVal" placeholder="คำแปลไทย (เช่น เซียวเอ๋อร์)">
+                        <button id="btnAddGlossary" class="btn btn-primary">
+                            <i class="fa-solid fa-plus"></i> เพิ่ม
+                        </button>
+                    </div>
+
+                    <div class="glossary-list-table margin-top-md">
+                        <table id="glossaryTable">
+                            <thead>
+                                <tr>
+                                    <th>คำเดิม</th>
+                                    <th>คำแปลไทย</th>
+                                    <th width="80">จัดการ</th>
+                                </tr>
+                            </thead>
+                            <tbody id="glossaryTableBody">
+                                <!-- Dynamic rows -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-secondary" onclick="closeModal('glossaryModal')">ปิดหน้าต่าง</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Settings Modal -->
+        <div class="modal-overlay hidden" id="settingsModal">
+            <div class="modal-card">
+                <div class="modal-header">
+                    <h3><i class="fa-solid fa-gear"></i> ตั้งค่าการแปลภาษาและ API</h3>
+                    <button class="btn-close" onclick="closeModal('settingsModal')">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label for="translationEngine">ระบบแปลภาษา (Translation Engine)</label>
+                        <select id="translationEngine">
+                            <option value="free">ระบบแปลฟรีอัตโนมัติ (Standard Free Engine - แนะนำ)</option>
+                            <option value="gemini">Gemini AI API Key (แปลสำนวนนิยายได้สละสลวยขึ้น)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group margin-top-sm hidden" id="geminiApiKeyGroup">
+                        <label for="geminiApiKey">Gemini API Key</label>
+                        <input type="password" id="geminiApiKey" placeholder="วาง API Key ของคุณที่นี่ (AIzaSy...)">
+                        <small class="help-text">รับ API Key ฟรีได้ที่ <a href="https://aistudio.google.com/app/apikey" target="_blank">Google AI Studio</a></small>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-primary" onclick="saveSettings()">บันทึกตั้งค่า</button>
+                    <button class="btn btn-secondary" onclick="closeModal('settingsModal')">ยกเลิก</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="app.js?v=20260812_0047"></script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+{
+  "manifest_version": 3,
+  "name": "AddMeNovel PRO - ดูดนิยายเข้าแอปแปลงเสียง",
+  "version": "1.0.0",
+  "description": "ส่วนขยายดึงเนื้อหานิยายจาก Dek-D, ReadAWrite, Tunwalai, FictionLog เข้า AddMeNovel PRO อัตโนมัติ ทะลวงระบบกันคัดลอก 100%",
+  "icons": {
+    "128": "icon128.png"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": "icon128.png"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "css": ["content.css"],
+      "js": ["Readability.js", "content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "permissions": [
+    "activeTab",
+    "storage",
+    "scripting"
+  ],
+  "host_permissions": [
+    "http://*/*",
+    "https://*/*"
+  ]
+}

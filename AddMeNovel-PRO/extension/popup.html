@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AddMeNovel PRO</title>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+    <div class="popup-container">
+        <!-- Header -->
+        <div class="popup-header">
+            <div class="logo-group">
+                <i class="fa-solid fa-headphones-simple logo-icon"></i>
+                <div>
+                    <h2>AddMeNovel <span class="badge-pro">PRO</span></h2>
+                    <p class="sub">ตั้งค่าปุ่มลอยก็อปปี้นิยาย</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Body Controls -->
+        <div class="popup-body">
+            <!-- Toggle Switch Box -->
+            <div class="toggle-card">
+                <div class="toggle-info">
+                    <i class="fa-solid fa-eye-slash text-accent"></i>
+                    <div>
+                        <strong>แสดงปุ่มลอยขวาล่าง</strong>
+                        <p class="help-text">ปิดเมื่อไม่ต้องการให้ปุ่มบังหน้าเว็บ</p>
+                    </div>
+                </div>
+                <label class="switch">
+                    <input type="checkbox" id="toggleFloatingBtn" checked>
+                    <span class="slider round"></span>
+                </label>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="popup-footer">
+            <a href="http://localhost:8888" target="_blank" class="link-app">
+                <i class="fa-solid fa-arrow-up-right-from-square"></i> เปิดแอป AddMeNovel PRO
+            </a>
+        </div>
+    </div>
+
+    <script src="popup.js"></script>
+</body>
+</html>

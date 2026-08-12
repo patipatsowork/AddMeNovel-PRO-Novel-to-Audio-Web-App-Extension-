@@ -1,0 +1,182 @@
+/* ==========================================================================
+   AddMeNovel PRO Chrome Extension - Floating Action Button Styling
+   ========================================================================== */
+
+/* Main Container */
+#addmenovel-wrapper {
+    position: fixed !important;
+    bottom: 24px !important;
+    right: 24px !important;
+    z-index: 2147483647 !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    font-family: 'Kanit', 'Outfit', sans-serif, system-ui !important;
+}
+
+/* Explicit ID+Class Override to guarantee hiding when OFF */
+#addmenovel-wrapper.addmenovel-hidden {
+    display: none !important;
+}
+
+/* Main Action Button */
+#addmenovel-floating-btn {
+    background: linear-gradient(135deg, #00f2fe 0%, #4facfe 100%) !important;
+    color: #050b14 !important;
+    font-size: 14px !important;
+    font-weight: 700 !important;
+    padding: 12px 20px !important;
+    border-radius: 50px !important;
+    box-shadow: 0 8px 32px rgba(0, 242, 254, 0.4), 0 4px 12px rgba(0, 0, 0, 0.3) !important;
+    border: 2px solid rgba(255, 255, 255, 0.6) !important;
+    cursor: pointer !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    user-select: none !important;
+    text-decoration: none !important;
+}
+
+#addmenovel-floating-btn:hover {
+    transform: translateY(-4px) scale(1.03) !important;
+    box-shadow: 0 12px 40px rgba(0, 242, 254, 0.6), 0 6px 16px rgba(0, 0, 0, 0.4) !important;
+    background: linear-gradient(135deg, #38ef7d 0%, #11998e 100%) !important;
+    color: #ffffff !important;
+}
+
+#addmenovel-floating-btn:active {
+    transform: translateY(0) scale(0.98) !important;
+}
+
+#addmenovel-clear-btn {
+    background: #ff4757 !important;
+    color: #ffffff !important;
+    font-size: 14px !important;
+    padding: 12px 14px !important;
+    border-radius: 50px !important;
+    border: 2px solid rgba(255, 255, 255, 0.4) !important;
+    cursor: pointer !important;
+    box-shadow: 0 4px 12px rgba(255, 71, 87, 0.4) !important;
+    transition: all 0.2s ease !important;
+}
+
+#addmenovel-clear-btn:hover {
+    transform: translateY(-2px) scale(1.05) !important;
+    background: #ff6b81 !important;
+}
+
+.addmenovel-hidden {
+    display: none !important;
+}
+
+/* Toast Notification */
+#addmenovel-toast {
+    position: fixed !important;
+    bottom: 84px !important;
+    right: 24px !important;
+    z-index: 2147483647 !important;
+    background: #0d131f !important;
+    color: #00f2fe !important;
+    border: 1px solid rgba(0, 242, 254, 0.4) !important;
+    padding: 14px 22px !important;
+    border-radius: 12px !important;
+    font-family: 'Kanit', sans-serif !important;
+    font-size: 14px !important;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5) !important;
+    opacity: 0 !important;
+    transform: translateY(10px) !important;
+    transition: all 0.3s ease !important;
+    pointer-events: none !important;
+}
+
+#addmenovel-toast.show {
+    opacity: 1 !important;
+    transform: translateY(0) !important;
+}
+
+/* Badge styling */
+.addmenovel-badge {
+    background-color: #ff3b30 !important;
+    color: white !important;
+    border-radius: 50% !important;
+    padding: 2px 8px !important;
+    font-size: 13px !important;
+    font-weight: bold !important;
+    margin-left: 6px !important;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.4) !important;
+    display: inline-block !important;
+}
+
+/* Button has items state */
+#addmenovel-floating-btn.has-items {
+    background: linear-gradient(135deg, #FF8C00 0%, #FF4500 100%) !important;
+    box-shadow: 0 4px 15px rgba(255, 69, 0, 0.4), 0 4px 12px rgba(0, 0, 0, 0.3) !important;
+    color: white !important;
+}
+#addmenovel-floating-btn.has-items:hover {
+    background: linear-gradient(135deg, #FF9900 0%, #FF5500 100%) !important;
+}
+
+/* Pop animation for the button */
+@keyframes addmenovel-pop {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+    100% { transform: scale(1); }
+}
+.pop-anim {
+    animation: addmenovel-pop 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) !important;
+}
+
+/* Flying +1 animation */
+.addmenovel-flying-plus {
+    position: fixed !important;
+    color: #FF4500 !important;
+    font-weight: 900 !important;
+    font-size: 28px !important;
+    font-family: 'Kanit', sans-serif !important;
+    text-shadow: 0 2px 4px rgba(255,255,255,0.8), 0 0 10px rgba(255, 69, 0, 0.5) !important;
+    pointer-events: none !important;
+    z-index: 2147483647 !important;
+    animation: addmenovel-fly-up 0.8s ease-out forwards !important;
+}
+
+@keyframes addmenovel-fly-up {
+    0% {
+        opacity: 1;
+        transform: translate(-50%, 0) scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform: translate(-50%, -80px) scale(1.8);
+    }
+}
+
+/* Tooltip styling */
+#addmenovel-tooltip {
+    position: absolute !important;
+    bottom: 100% !important;
+    right: 0 !important;
+    margin-bottom: 16px !important;
+    background: #0d131f !important;
+    color: #fff !important;
+    padding: 12px 18px !important;
+    border-radius: 12px !important;
+    font-size: 14px !important;
+    line-height: 1.5 !important;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.6) !important;
+    border: 1px solid rgba(255, 69, 0, 0.4) !important;
+    opacity: 0 !important;
+    transform: translateY(10px) !important;
+    pointer-events: none !important;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    white-space: nowrap !important;
+    z-index: 100 !important;
+}
+#addmenovel-wrapper:hover #addmenovel-tooltip:not(.addmenovel-hidden-tooltip) {
+    opacity: 1 !important;
+    transform: translateY(0) !important;
+}
+.addmenovel-hidden-tooltip {
+    display: none !important;
+}
